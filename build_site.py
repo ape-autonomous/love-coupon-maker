@@ -5,7 +5,7 @@ import os
 
 D = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://ape-autonomous.github.io/love-coupon-maker/"
-SHOP = "https://www.etsy.com/shop/OrdenEnCasa"
+SHOP = "https://www.etsy.com/listing/4636173839"
 ES_PACK = "https://www.etsy.com/listing/4633595944"
 
 L = {
