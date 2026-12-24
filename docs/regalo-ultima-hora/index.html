@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vales regalo para imprimir: tu regalo de última hora en 2 minutos</title>
+<meta name="description" content="¿Te falta un regalo de Navidad o Reyes? Crea vales regalo con su nombre, elige para quién es, imprime y recorta. Gratis y sin registro.">
+<link rel="canonical" href="https://ape-autonomous.github.io/love-coupon-maker/regalo-ultima-hora/">
+
+<meta property="og:title" content="Vales regalo para imprimir: tu regalo de última hora en 2 minutos"><meta property="og:description" content="¿Te falta un regalo de Navidad o Reyes? Crea vales regalo con su nombre, elige para quién es, imprime y recorta. Gratis y sin registro."><meta property="og:type" content="website">
+<style>
+:root{--c:#be123c;--d:#881337;--p:#ffe4e6}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#fff8f6;color:#292524}
+header,main,footer{max-width:1000px;margin:auto;padding:16px}
+h1{font-family:Georgia,serif;color:var(--d);font-size:2.3rem;margin:.4em 0 .1em}.sub{margin:0 0 1em;color:#57534e}
+.lang{float:right;font-size:.9rem;color:var(--d)}
+.panel{display:flex;flex-wrap:wrap;gap:12px;align-items:end;background:#fff;border:2px solid var(--p);border-radius:14px;padding:14px}
+label{font-size:.85rem;color:#57534e;display:flex;flex-direction:column;gap:4px}
+input[type=text]{font-size:1.05rem;padding:8px 10px;border:1px solid #d6d3d1;border-radius:8px;min-width:180px}
+.sw{display:flex;gap:6px}.sw button{width:30px;height:30px;border-radius:50%;border:2px solid #fff;outline:1px solid #d6d3d1;cursor:pointer}
+.btn{background:var(--c);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-size:1rem;cursor:pointer;font-weight:600}
+.btn.alt{background:#fff;color:var(--c);border:2px solid var(--c)}
+.tip{font-size:.9rem;color:#57534e}
+#grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:16px}
+.cp{border:1px dashed #a8a29e;padding:8px;break-inside:avoid;page-break-inside:avoid}
+.in{background:var(--p);border:2px solid var(--c);border-radius:12px;padding:6px}
+.wh{background:#fff;border-radius:9px;padding:12px 14px;text-align:center;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.no{font-size:.7rem;color:#b45309;font-weight:700;letter-spacing:.06em}.gf{font-family:Georgia,serif;color:var(--d);font-weight:700;font-size:1.25rem}
+.tx{font-family:Georgia,serif;font-style:italic;font-size:1.1rem;outline:none;min-height:1.4em;border-bottom:1px dashed transparent}
+.tx:focus{border-bottom-color:var(--c)}.ft{display:flex;justify-content:space-between;font-size:.78rem;color:#57534e;text-align:left}
+.del{float:right;border:0;background:none;color:#a8a29e;cursor:pointer;font-size:1rem}
+.up{margin:28px 0;background:#fff;border:2px solid var(--c);border-radius:16px;padding:18px 20px}
+.up h2{font-family:Georgia,serif;color:var(--d);margin:.2em 0}
+footer{font-size:.8rem;color:#78716c}
+@media (max-width:640px){#grid{grid-template-columns:1fr}}
+@media print{
+ @page{margin:10mm}header,.panel,.tip,.up,footer,.del,.noprint{display:none!important}
+ body{background:#fff}main{padding:0;max-width:none}#grid{margin:0;grid-template-columns:repeat(2,1fr)}
+ .cp{height:62mm}.wh{min-height:0;height:100%}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header><h1>¿Te falta un regalo?</h1><p class="sub">Vales regalo de Navidad y Reyes, con su nombre, listos en dos minutos. Elige para quién es, cambia lo que quieras e imprime. Gratis y sin registro.</p></header>
+<main>
+<div class="panel">
+ <label>¿Para quién es?<span class="sw" style="flex-wrap:wrap"><button type="button" class="btn alt" style="width:auto;height:auto;border-radius:10px" onclick="pack('pareja')">Pareja</button><button type="button" class="btn alt" style="width:auto;height:auto;border-radius:10px" onclick="pack('padres')">Mamá o papá</button><button type="button" class="btn alt" style="width:auto;height:auto;border-radius:10px" onclick="pack('peques')">Niños</button><button type="button" class="btn alt" style="width:auto;height:auto;border-radius:10px" onclick="pack('amigos')">Amistades</button></span></label>
+ <label>Para<input type="text" id="to" value="" placeholder="Su nombre" maxlength="30"></label>
+ <label>De<input type="text" id="fr" value="" placeholder="Tu nombre" maxlength="30"></label>
+ <label>Color<span class="sw" id="sw"></span></label>
+ <button class="btn" onclick="window.print()">Imprimir mis cupones</button>
+ <button class="btn alt" onclick="addBlank()">+ Añadir un cupón en blanco</button>
+ <button class="btn alt" onclick="reset()">Empezar de nuevo</button>
+</div>
+<p class="tip">Consejo: imprime al 100 % en cartulina y recorta por la línea de puntos. Pulsa el texto de un cupón para cambiarlo.</p>
+<div id="grid"></div>
+<section class="up"><h2>¿Hay niños en casa estas fiestas?</h2><p>Fichas de Reyes para imprimir: laberintos, sudokus, colorear y cuenta atrás. Hay 5 gratis y un cuaderno completo.</p><a class="btn" href="https://ape-autonomous.github.io/fichas-reyes-magos/">Ver las fichas &rarr;</a></section><section class="up"><h2>¿Es para tu pareja?</h2><p>24 cupones diseñados, 52 razones por las que te quiero, test de pareja y carta guiada. PDF al momento.</p><a class="btn alt" href="https://www.etsy.com/listing/4633595944?utm_source=vales_ultima_hora&utm_medium=web&utm_campaign=navidad" rel="noopener">Ver el pack en Etsy &rarr;</a></section>
+</main>
+<footer>Hecho por OrdenEnCasa con ayuda de herramientas de IA. Todo funciona en tu navegador: no se envía nada de lo que escribes.</footer>
+<script>
+const DEF=['Una comida en familia que preparo yo', 'Una tarde entera contigo', 'Te ayudo con el móvil sin resoplar', 'Hago yo la compra', 'Un paseo y un café, invito yo', 'Ordenamos juntos las fotos antiguas', 'Una llamada larga cada domingo del mes', 'Hoy recojo yo la cocina'], KEY='regalo_es', GOOD="VALE POR", EXP="Canjeable cuando quieras", TO="Para", FR="De";
+const COLORS=[['#be123c','#881337','#ffe4e6'],['#7c3aed','#4c1d95','#ede9fe'],['#0f766e','#134e4a','#ccfbf1'],['#b45309','#78350f','#fef3c7'],['#1d4ed8','#1e3a8a','#dbeafe']];
+let st=JSON.parse(localStorage.getItem(KEY)||'null')||{c:DEF.slice(),k:0};
+const PACKS={'pareja': ['Desayuno en la cama', 'Noche de peli (eliges tú)', 'Un masaje de 20 minutos', 'Una cena que cocino yo', 'Un paseo sin móviles', 'Tú eliges el plan del sábado', 'Hoy friego yo', 'Tu postre favorito, hecho por mí'], 'padres': ['Una comida en familia que preparo yo', 'Una tarde entera contigo', 'Te ayudo con el móvil sin resoplar', 'Hago yo la compra', 'Un paseo y un café, invito yo', 'Ordenamos juntos las fotos antiguas', 'Una llamada larga cada domingo del mes', 'Hoy recojo yo la cocina'], 'peques': ['Un cuento extra antes de dormir', 'Elegir la cena de una noche', 'Tarde de juegos de mesa', 'Quedarte 30 minutos más despierto', 'Hacer galletas juntos', 'Una excursión al parque que elijas', 'Cine en casa con palomitas', 'Un día sin recoger los juguetes hasta la noche'], 'amigos': ['Un café y las horas que hagan falta', 'Cena en mi casa', 'Te ayudo con una mudanza o un arreglo', 'Un plan sorpresa', 'Una tarde de paseo', 'Invito yo a las cañas', 'Te cuido el gato o las plantas', 'Noche de juegos']};
+function pack(k){st.c=PACKS[k].slice();save();render()}
+function save(){localStorage.setItem(KEY,JSON.stringify(st))}
+function esc(s){return s.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
+function color(k){const c=COLORS[k];const r=document.documentElement.style;r.setProperty('--c',c[0]);r.setProperty('--d',c[1]);r.setProperty('--p',c[2]);st.k=k;save()}
+function render(){
+ const to=esc(document.getElementById('to').value),fr=esc(document.getElementById('fr').value);
+ document.getElementById('grid').innerHTML=st.c.map((t,i)=>`<div class="cp"><div class="in"><div class="wh"><div><button class="del" title="x" onclick="del(${i})">&times;</button><div class="no">No. ${String(i+1).padStart(2,'0')}</div><div class="gf">${GOOD}</div></div><div class="tx" contenteditable="true" oninput="edit(${i},this)">${esc(t)}</div><div><div class="ft"><span>${TO}: <b>${to}</b></span><span>${FR}: <b>${fr}</b></span></div><div class="ft"><span>${EXP}</span></div></div></div></div></div>`).join('');
+}
+function edit(i,el){st.c[i]=el.innerText;save()}
+function del(i){st.c.splice(i,1);save();render()}
+function addBlank(){st.c.push('');save();render()}
+function reset(){st={c:DEF.slice(),k:0};save();color(0);render()}
+document.getElementById('sw').innerHTML=COLORS.map((c,k)=>`<button style="background:${c[0]}" aria-label="color ${k+1}" onclick="color(${k})"></button>`).join('');
+['to','fr'].forEach(id=>document.getElementById(id).addEventListener('input',render));
+color(st.k||0);render();
+</script>
+</body>
+</html>
